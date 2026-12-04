@@ -158,11 +158,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-3 sm:h-16 sm:flex-row sm:justify-between sm:gap-0 sm:py-0">
           <Link to="/" className="text-xl font-bold tracking-tight">
             Cadence
           </Link>
-          <nav className="flex items-center gap-6">
+          <nav className="flex flex-col items-center gap-3 sm:flex-row sm:gap-6">
             <Link
               to="/courses"
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -171,13 +171,13 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             </Link>
             <button
               onClick={toggleDarkMode}
-              className="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground sm:min-h-0 sm:min-w-0"
               title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
             {currentUser ? (
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="min-h-11 sm:min-h-0">
                 <Link to="/dashboard">Dashboard</Link>
               </Button>
             ) : (
@@ -188,7 +188,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 >
                   Log In
                 </Link>
-                <Button asChild size="sm">
+                <Button asChild size="sm" className="min-h-11 sm:min-h-0">
                   <Link to="/signup">Sign Up</Link>
                 </Button>
               </>
@@ -207,8 +207,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           Structured courses built by experienced instructors. Track your progress,
           take quizzes, and build real-world skills.
         </p>
-        <div className="mt-10 flex items-center justify-center gap-4">
-          <Button asChild size="lg">
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <Button asChild size="lg" className="min-h-11 sm:min-h-0">
             <Link to="/courses">
               Browse Courses
               <ArrowRight className="ml-2 size-4" />
@@ -245,14 +245,14 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       {featuredCourses.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-20">
-          <div className="mb-10 flex items-end justify-between">
+          <div className="mb-10 flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-3xl font-bold tracking-tight">Featured Courses</h2>
               <p className="mt-2 text-muted-foreground">
                 Start learning with our most popular courses
               </p>
             </div>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" className="min-h-11 sm:min-h-0">
               <Link to="/courses">
                 View all
                 <ArrowRight className="ml-2 size-4" />
