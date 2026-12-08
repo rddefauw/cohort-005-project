@@ -80,6 +80,11 @@ export function sum(a: number, b: number): number {
   return a + b;
 }
 
+/** Return the smaller of two numbers. */
+export function min(a: number, b: number): number {
+  return a < b ? a : b;
+}
+
 /** Absolute value of a number. */
 export function abs(n: number): number {
   return Math.abs(n);
