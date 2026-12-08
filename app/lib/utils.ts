@@ -79,3 +79,8 @@ export function formatDuration(
 export function sum(a: number, b: number): number {
   return a + b;
 }
+
+/** Absolute value of a number. */
+export function abs(n: number): number {
+  return Math.abs(n);
+}
