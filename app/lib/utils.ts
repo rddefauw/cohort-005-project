@@ -101,3 +101,25 @@ export function sign(n: number): -1 | 0 | 1 {
 export function isEven(n: number): boolean {
   return Number.isInteger(n) && n % 2 === 0;
 }
+
+/**
+ * Greatest common divisor of two integers, via the Euclidean algorithm.
+ * The result is always non-negative; gcd(0, 0) is 0.
+ */
+export function gcd(a: number, b: number): number {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    [x, y] = [y, x % y];
+  }
+  return x;
+}
+
+/**
+ * Linear interpolation between `a` and `b` by `t`: `a` at t=0, `b` at t=1.
+ * `t` is not clamped, so values outside [0, 1] extrapolate.
+ * Uses the form that returns exactly `a` and `b` at the endpoints.
+ */
+export function lerp(a: number, b: number, t: number): number {
+  return a * (1 - t) + b * t;
+}

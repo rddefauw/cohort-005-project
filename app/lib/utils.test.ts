@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, isEven, min, sign, sum } from "./utils";
+import { abs, gcd, isEven, lerp, min, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -96,5 +96,67 @@ describe("isEven", () => {
     expect(isEven(2.5)).toBe(false);
     expect(isEven(NaN)).toBe(false);
     expect(isEven(Infinity)).toBe(false);
+  });
+});
+
+describe("gcd", () => {
+  it("finds the greatest common divisor of two positive integers", () => {
+    expect(gcd(12, 18)).toBe(6);
+    expect(gcd(18, 12)).toBe(6);
+    expect(gcd(48, 180)).toBe(12);
+  });
+
+  it("returns 1 for coprime numbers", () => {
+    expect(gcd(7, 13)).toBe(1);
+  });
+
+  it("returns the other number when one is zero", () => {
+    expect(gcd(0, 5)).toBe(5);
+    expect(gcd(5, 0)).toBe(5);
+    expect(gcd(0, 0)).toBe(0);
+  });
+
+  it("returns a non-negative result for negative inputs", () => {
+    expect(gcd(-12, 18)).toBe(6);
+    expect(gcd(12, -18)).toBe(6);
+    expect(gcd(-12, -18)).toBe(6);
+  });
+
+  it("returns the number itself when both are equal", () => {
+    expect(gcd(9, 9)).toBe(9);
+  });
+});
+
+describe("lerp", () => {
+  it("returns a at t=0 and b at t=1", () => {
+    expect(lerp(2, 10, 0)).toBe(2);
+    expect(lerp(2, 10, 1)).toBe(10);
+  });
+
+  it("returns exact endpoints for floating-point inputs", () => {
+    expect(lerp(0.1, 0.7, 1)).toBe(0.7);
+    expect(lerp(-1e10, 1, 1)).toBe(1);
+  });
+
+  it("interpolates between a and b", () => {
+    expect(lerp(0, 10, 0.5)).toBe(5);
+    expect(lerp(0, 100, 0.25)).toBe(25);
+  });
+
+  it("works when a is greater than b", () => {
+    expect(lerp(10, 0, 0.25)).toBe(7.5);
+  });
+
+  it("handles negative values", () => {
+    expect(lerp(-10, 10, 0.5)).toBe(0);
+  });
+
+  it("extrapolates when t is outside [0, 1]", () => {
+    expect(lerp(0, 10, 2)).toBe(20);
+    expect(lerp(0, 10, -0.5)).toBe(-5);
+  });
+
+  it("returns a when a equals b", () => {
+    expect(lerp(3, 3, 0.7)).toBe(3);
   });
 });
