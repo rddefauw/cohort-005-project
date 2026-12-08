@@ -79,3 +79,10 @@ export function formatDuration(
 export function sum(a: number, b: number): number {
   return a + b;
 }
+
+/** The sign of a number: -1 if negative, 1 if positive, otherwise 0 (including -0 and NaN). */
+export function sign(n: number): -1 | 0 | 1 {
+  if (n > 0) return 1;
+  if (n < 0) return -1;
+  return 0;
+}
