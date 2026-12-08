@@ -19,12 +19,14 @@ export function formatBytes(n: number): string {
     );
   }
 
-  if (n < BASE) {
-    return `${Math.round(n)} B`;
+  const wholeBytes = Math.round(n);
+  // Rounding can push a byte count up to 1 KB (e.g. 1023.6 B -> 1 KB).
+  if (wholeBytes < BASE) {
+    return `${wholeBytes} B`;
   }
 
   let unit = 0;
-  let value = n;
+  let value = Math.max(n, wholeBytes);
   while (value >= BASE && unit < UNITS.length - 1) {
     value /= BASE;
     unit++;

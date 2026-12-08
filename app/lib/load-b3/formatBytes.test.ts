@@ -36,6 +36,7 @@ describe("formatBytes", () => {
   });
 
   it("moves to the next unit when rounding reaches 1024", () => {
+    expect(formatBytes(1023.6)).toBe("1 KB");
     expect(formatBytes(1024 ** 2 - 1)).toBe("1 MB");
     expect(formatBytes(1024 ** 3 - 1)).toBe("1 GB");
   });
