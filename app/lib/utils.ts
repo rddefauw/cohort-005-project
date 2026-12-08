@@ -79,3 +79,8 @@ export function formatDuration(
 export function sum(a: number, b: number): number {
   return a + b;
 }
+
+/** Return the smaller of two numbers. */
+export function min(a: number, b: number): number {
+  return a < b ? a : b;
+}
