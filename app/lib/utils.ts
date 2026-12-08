@@ -96,3 +96,16 @@ export function sign(n: number): -1 | 0 | 1 {
   if (n < 0) return -1;
   return 0;
 }
+
+/**
+ * Greatest common divisor of two integers, via the Euclidean algorithm.
+ * The result is always non-negative; gcd(0, 0) is 0.
+ */
+export function gcd(a: number, b: number): number {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    [x, y] = [y, x % y];
+  }
+  return x;
+}

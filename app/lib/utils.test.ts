@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, min, sign, sum } from "./utils";
+import { abs, gcd, min, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -77,5 +77,33 @@ describe("min", () => {
 
   it("handles decimals", () => {
     expect(min(0.5, 0.25)).toBe(0.25);
+  });
+});
+
+describe("gcd", () => {
+  it("finds the greatest common divisor of two positive integers", () => {
+    expect(gcd(12, 18)).toBe(6);
+    expect(gcd(18, 12)).toBe(6);
+    expect(gcd(48, 180)).toBe(12);
+  });
+
+  it("returns 1 for coprime numbers", () => {
+    expect(gcd(7, 13)).toBe(1);
+  });
+
+  it("returns the other number when one is zero", () => {
+    expect(gcd(0, 5)).toBe(5);
+    expect(gcd(5, 0)).toBe(5);
+    expect(gcd(0, 0)).toBe(0);
+  });
+
+  it("returns a non-negative result for negative inputs", () => {
+    expect(gcd(-12, 18)).toBe(6);
+    expect(gcd(12, -18)).toBe(6);
+    expect(gcd(-12, -18)).toBe(6);
+  });
+
+  it("returns the number itself when both are equal", () => {
+    expect(gcd(9, 9)).toBe(9);
   });
 });
