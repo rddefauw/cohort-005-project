@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, min, sign, sum } from "./utils";
+import { abs, lerp, min, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -77,5 +77,39 @@ describe("min", () => {
 
   it("handles decimals", () => {
     expect(min(0.5, 0.25)).toBe(0.25);
+  });
+});
+
+describe("lerp", () => {
+  it("returns a at t=0 and b at t=1", () => {
+    expect(lerp(2, 10, 0)).toBe(2);
+    expect(lerp(2, 10, 1)).toBe(10);
+  });
+
+  it("returns exact endpoints for floating-point inputs", () => {
+    expect(lerp(0.1, 0.7, 1)).toBe(0.7);
+    expect(lerp(-1e10, 1, 1)).toBe(1);
+  });
+
+  it("interpolates between a and b", () => {
+    expect(lerp(0, 10, 0.5)).toBe(5);
+    expect(lerp(0, 100, 0.25)).toBe(25);
+  });
+
+  it("works when a is greater than b", () => {
+    expect(lerp(10, 0, 0.25)).toBe(7.5);
+  });
+
+  it("handles negative values", () => {
+    expect(lerp(-10, 10, 0.5)).toBe(0);
+  });
+
+  it("extrapolates when t is outside [0, 1]", () => {
+    expect(lerp(0, 10, 2)).toBe(20);
+    expect(lerp(0, 10, -0.5)).toBe(-5);
+  });
+
+  it("returns a when a equals b", () => {
+    expect(lerp(3, 3, 0.7)).toBe(3);
   });
 });

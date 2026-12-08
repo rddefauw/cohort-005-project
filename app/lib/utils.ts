@@ -96,3 +96,12 @@ export function sign(n: number): -1 | 0 | 1 {
   if (n < 0) return -1;
   return 0;
 }
+
+/**
+ * Linear interpolation between `a` and `b` by `t`: `a` at t=0, `b` at t=1.
+ * `t` is not clamped, so values outside [0, 1] extrapolate.
+ * Uses the form that returns exactly `a` and `b` at the endpoints.
+ */
+export function lerp(a: number, b: number, t: number): number {
+  return a * (1 - t) + b * t;
+}
