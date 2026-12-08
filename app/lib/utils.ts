@@ -96,3 +96,25 @@ export function sign(n: number): -1 | 0 | 1 {
   if (n < 0) return -1;
   return 0;
 }
+
+/** Multiply n by 10^exponent without binary floating-point error. */
+function shiftDecimal(n: number, exponent: number): number {
+  const [mantissa, exp = "0"] = String(n).split("e");
+  return Number(`${mantissa}e${Number(exp) + exponent}`);
+}
+
+/**
+ * Round n to the given number of decimal digits, with halves rounded away
+ * from zero: roundTo(1.005, 2) → 1.01, roundTo(-2.5, 0) → -3.
+ * Negative digits round to tens, hundreds, …: roundTo(1234, -2) → 1200.
+ * Non-finite values (NaN, ±Infinity) are returned unchanged.
+ */
+export function roundTo(n: number, digits: number): number {
+  if (!Number.isInteger(digits)) {
+    throw new RangeError(`digits must be an integer, got ${digits}`);
+  }
+  if (!Number.isFinite(n)) return n;
+  const rounded = Math.round(shiftDecimal(Math.abs(n), digits));
+  const result = shiftDecimal(rounded, -digits);
+  return n < 0 ? -result : result;
+}

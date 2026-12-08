@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, min, sign, sum } from "./utils";
+import { abs, min, roundTo, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -77,5 +77,48 @@ describe("min", () => {
 
   it("handles decimals", () => {
     expect(min(0.5, 0.25)).toBe(0.25);
+  });
+});
+
+describe("roundTo", () => {
+  it("rounds to the given number of decimal places", () => {
+    expect(roundTo(3.14159, 2)).toBe(3.14);
+    expect(roundTo(3.14159, 4)).toBe(3.1416);
+  });
+
+  it("rounds to a whole number with zero digits", () => {
+    expect(roundTo(2.4, 0)).toBe(2);
+    expect(roundTo(2.5, 0)).toBe(3);
+  });
+
+  it("avoids binary floating-point rounding errors", () => {
+    expect(roundTo(1.005, 2)).toBe(1.01);
+    expect(roundTo(0.1 + 0.2, 2)).toBe(0.3);
+  });
+
+  it("rounds halves away from zero for negative numbers", () => {
+    expect(roundTo(-2.5, 0)).toBe(-3);
+    expect(roundTo(-1.005, 2)).toBe(-1.01);
+    expect(roundTo(-3.14159, 2)).toBe(-3.14);
+  });
+
+  it("supports negative digits", () => {
+    expect(roundTo(1234, -2)).toBe(1200);
+    expect(roundTo(1250, -2)).toBe(1300);
+  });
+
+  it("handles numbers in exponential notation", () => {
+    expect(roundTo(1.23456e-7, 9)).toBe(1.23e-7);
+    expect(roundTo(1e21, 2)).toBe(1e21);
+  });
+
+  it("returns non-finite values unchanged", () => {
+    expect(roundTo(NaN, 2)).toBeNaN();
+    expect(roundTo(Infinity, 2)).toBe(Infinity);
+    expect(roundTo(-Infinity, 2)).toBe(-Infinity);
+  });
+
+  it("throws for non-integer digits", () => {
+    expect(() => roundTo(1.5, 1.5)).toThrow(RangeError);
   });
 });
