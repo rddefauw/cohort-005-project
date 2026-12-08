@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, min, sign, sum } from "./utils";
+import { abs, isEven, min, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -77,5 +77,24 @@ describe("min", () => {
 
   it("handles decimals", () => {
     expect(min(0.5, 0.25)).toBe(0.25);
+  });
+});
+
+describe("isEven", () => {
+  it("returns true for even integers", () => {
+    expect(isEven(0)).toBe(true);
+    expect(isEven(2)).toBe(true);
+    expect(isEven(-4)).toBe(true);
+  });
+
+  it("returns false for odd integers", () => {
+    expect(isEven(1)).toBe(false);
+    expect(isEven(-3)).toBe(false);
+  });
+
+  it("returns false for non-integers, NaN and Infinity", () => {
+    expect(isEven(2.5)).toBe(false);
+    expect(isEven(NaN)).toBe(false);
+    expect(isEven(Infinity)).toBe(false);
   });
 });

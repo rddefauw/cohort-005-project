@@ -96,3 +96,8 @@ export function sign(n: number): -1 | 0 | 1 {
   if (n < 0) return -1;
   return 0;
 }
+
+/** True if n is an even integer. Non-integers, NaN and Infinity are not even. */
+export function isEven(n: number): boolean {
+  return Number.isInteger(n) && n % 2 === 0;
+}
