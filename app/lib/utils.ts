@@ -109,3 +109,12 @@ export function gcd(a: number, b: number): number {
   }
   return x;
 }
+
+/**
+ * Linear interpolation between `a` and `b` by `t`: `a` at t=0, `b` at t=1.
+ * `t` is not clamped, so values outside [0, 1] extrapolate.
+ * Uses the form that returns exactly `a` and `b` at the endpoints.
+ */
+export function lerp(a: number, b: number, t: number): number {
+  return a * (1 - t) + b * t;
+}
