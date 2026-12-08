@@ -85,6 +85,11 @@ export function min(a: number, b: number): number {
   return a < b ? a : b;
 }
 
+/** Absolute value of a number. */
+export function abs(n: number): number {
+  return Math.abs(n);
+}
+
 /** The sign of a number: -1 if negative, 1 if positive, otherwise 0 (including -0 and NaN). */
 export function sign(n: number): -1 | 0 | 1 {
   if (n > 0) return 1;
