@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, gcd, isEven, lerp, min, roundTo, sign, sum } from "./utils";
+import { abs, gcd, isEven, lcm, lerp, min, roundTo, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -167,6 +167,34 @@ describe("gcd", () => {
 
   it("returns the number itself when both are equal", () => {
     expect(gcd(9, 9)).toBe(9);
+  });
+});
+
+describe("lcm", () => {
+  it("finds the least common multiple of two positive integers", () => {
+    expect(lcm(4, 6)).toBe(12);
+    expect(lcm(6, 4)).toBe(12);
+    expect(lcm(21, 6)).toBe(42);
+  });
+
+  it("returns the product for coprime numbers", () => {
+    expect(lcm(7, 13)).toBe(91);
+  });
+
+  it("returns 0 when either number is zero", () => {
+    expect(lcm(0, 5)).toBe(0);
+    expect(lcm(5, 0)).toBe(0);
+    expect(lcm(0, 0)).toBe(0);
+  });
+
+  it("returns a non-negative result for negative inputs", () => {
+    expect(lcm(-4, 6)).toBe(12);
+    expect(lcm(4, -6)).toBe(12);
+    expect(lcm(-4, -6)).toBe(12);
+  });
+
+  it("returns the number itself when both are equal", () => {
+    expect(lcm(9, 9)).toBe(9);
   });
 });
 

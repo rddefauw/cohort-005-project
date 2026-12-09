@@ -138,6 +138,15 @@ export function gcd(a: number, b: number): number {
 }
 
 /**
+ * Least common multiple of two integers, computed from `gcd`.
+ * The result is always non-negative; lcm(n, 0) and lcm(0, 0) are 0.
+ */
+export function lcm(a: number, b: number): number {
+  if (a === 0 || b === 0) return 0;
+  return Math.abs((a / gcd(a, b)) * b);
+}
+
+/**
  * Linear interpolation between `a` and `b` by `t`: `a` at t=0, `b` at t=1.
  * `t` is not clamped, so values outside [0, 1] extrapolate.
  * Uses the form that returns exactly `a` and `b` at the endpoints.
