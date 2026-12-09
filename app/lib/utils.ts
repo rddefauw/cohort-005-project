@@ -124,6 +124,11 @@ export function isEven(n: number): boolean {
   return Number.isInteger(n) && n % 2 === 0;
 }
 
+/** True if n is an odd integer. Non-integers, NaN and Infinity are not odd. */
+export function isOdd(n: number): boolean {
+  return Number.isInteger(n) && Math.abs(n % 2) === 1;
+}
+
 /**
  * Greatest common divisor of two integers, via the Euclidean algorithm.
  * The result is always non-negative; gcd(0, 0) is 0.
