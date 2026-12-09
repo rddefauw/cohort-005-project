@@ -85,6 +85,11 @@ export function min(a: number, b: number): number {
   return a < b ? a : b;
 }
 
+/** Return the larger of two numbers. */
+export function max(a: number, b: number): number {
+  return a > b ? a : b;
+}
+
 /** Absolute value of a number. */
 export function abs(n: number): number {
   return Math.abs(n);
@@ -124,6 +129,11 @@ export function isEven(n: number): boolean {
   return Number.isInteger(n) && n % 2 === 0;
 }
 
+/** True if n is an odd integer. Non-integers, NaN and Infinity are not odd. */
+export function isOdd(n: number): boolean {
+  return Number.isInteger(n) && Math.abs(n % 2) === 1;
+}
+
 /**
  * Greatest common divisor of two integers, via the Euclidean algorithm.
  * The result is always non-negative; gcd(0, 0) is 0.
@@ -153,4 +163,16 @@ export function lcm(a: number, b: number): number {
  */
 export function lerp(a: number, b: number, t: number): number {
   return a * (1 - t) + b * t;
+}
+
+/**
+ * Inverse of `lerp`: where `value` sits between `a` and `b`, as `t` such that
+ * `lerp(a, b, t) === value` — 0 at `a`, 1 at `b`.
+ * The result is not clamped, so values outside [a, b] give t outside [0, 1].
+ * When `a === b` the range is empty and every `t` fits; this returns 0
+ * rather than NaN or ±Infinity.
+ */
+export function inverseLerp(a: number, b: number, value: number): number {
+  if (a === b) return 0;
+  return (value - a) / (b - a);
 }
