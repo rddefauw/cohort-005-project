@@ -85,6 +85,11 @@ export function min(a: number, b: number): number {
   return a < b ? a : b;
 }
 
+/** Return the larger of two numbers. */
+export function max(a: number, b: number): number {
+  return a > b ? a : b;
+}
+
 /** Absolute value of a number. */
 export function abs(n: number): number {
   return Math.abs(n);
