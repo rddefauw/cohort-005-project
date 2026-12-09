@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, gcd, isEven, lerp, min, roundTo, sign, sum } from "./utils";
+import { abs, gcd, isEven, lerp, max, min, roundTo, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -77,6 +77,26 @@ describe("min", () => {
 
   it("handles decimals", () => {
     expect(min(0.5, 0.25)).toBe(0.25);
+  });
+});
+
+describe("max", () => {
+  it("returns the larger of two positive numbers", () => {
+    expect(max(2, 3)).toBe(3);
+    expect(max(3, 2)).toBe(3);
+  });
+
+  it("handles negative numbers", () => {
+    expect(max(-4, 1)).toBe(1);
+    expect(max(-4, -1)).toBe(-1);
+  });
+
+  it("handles equal numbers", () => {
+    expect(max(7, 7)).toBe(7);
+  });
+
+  it("handles decimals", () => {
+    expect(max(0.5, 0.25)).toBe(0.5);
   });
 });
 
