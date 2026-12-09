@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, gcd, isEven, lerp, min, roundTo, sign, sum } from "./utils";
+import { abs, gcd, inverseLerp, isEven, lerp, min, roundTo, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -201,5 +201,39 @@ describe("lerp", () => {
 
   it("returns a when a equals b", () => {
     expect(lerp(3, 3, 0.7)).toBe(3);
+  });
+});
+
+describe("inverseLerp", () => {
+  it("returns 0 at a and 1 at b", () => {
+    expect(inverseLerp(2, 10, 2)).toBe(0);
+    expect(inverseLerp(2, 10, 10)).toBe(1);
+  });
+
+  it("returns the fraction between a and b", () => {
+    expect(inverseLerp(0, 10, 5)).toBe(0.5);
+    expect(inverseLerp(0, 100, 25)).toBe(0.25);
+  });
+
+  it("works when a is greater than b", () => {
+    expect(inverseLerp(10, 0, 7.5)).toBe(0.25);
+  });
+
+  it("handles negative values", () => {
+    expect(inverseLerp(-10, 10, 0)).toBe(0.5);
+  });
+
+  it("does not clamp values outside [a, b]", () => {
+    expect(inverseLerp(0, 10, 20)).toBe(2);
+    expect(inverseLerp(0, 10, -5)).toBe(-0.5);
+  });
+
+  it("returns 0 when a equals b", () => {
+    expect(inverseLerp(3, 3, 3)).toBe(0);
+    expect(inverseLerp(3, 3, 7)).toBe(0);
+  });
+
+  it("undoes lerp", () => {
+    expect(inverseLerp(2, 10, lerp(2, 10, 0.75))).toBe(0.75);
   });
 });

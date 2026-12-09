@@ -145,3 +145,15 @@ export function gcd(a: number, b: number): number {
 export function lerp(a: number, b: number, t: number): number {
   return a * (1 - t) + b * t;
 }
+
+/**
+ * Inverse of `lerp`: where `value` sits between `a` and `b`, as `t` such that
+ * `lerp(a, b, t) === value` — 0 at `a`, 1 at `b`.
+ * The result is not clamped, so values outside [a, b] give t outside [0, 1].
+ * When `a === b` the range is empty and every `t` fits; this returns 0
+ * rather than NaN or ±Infinity.
+ */
+export function inverseLerp(a: number, b: number, value: number): number {
+  if (a === b) return 0;
+  return (value - a) / (b - a);
+}
