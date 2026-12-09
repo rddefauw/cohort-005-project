@@ -85,6 +85,11 @@ export function min(a: number, b: number): number {
   return a < b ? a : b;
 }
 
+/** Return the larger of two numbers. */
+export function max(a: number, b: number): number {
+  return a > b ? a : b;
+}
+
 /** Absolute value of a number. */
 export function abs(n: number): number {
   return Math.abs(n);
@@ -122,6 +127,11 @@ export function roundTo(n: number, digits: number): number {
 /** True if n is an even integer. Non-integers, NaN and Infinity are not even. */
 export function isEven(n: number): boolean {
   return Number.isInteger(n) && n % 2 === 0;
+}
+
+/** True if n is an odd integer. Non-integers, NaN and Infinity are not odd. */
+export function isOdd(n: number): boolean {
+  return Number.isInteger(n) && Math.abs(n % 2) === 1;
 }
 
 /**

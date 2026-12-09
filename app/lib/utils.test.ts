@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { abs, gcd, inverseLerp, isEven, lerp, min, roundTo, sign, sum } from "./utils";
+import { abs, gcd, inverseLerp, isEven, isOdd, lerp, max, min, roundTo, sign, sum } from "./utils";
 
 describe("sum", () => {
   it("adds two positive numbers", () => {
@@ -80,6 +80,26 @@ describe("min", () => {
   });
 });
 
+describe("max", () => {
+  it("returns the larger of two positive numbers", () => {
+    expect(max(2, 3)).toBe(3);
+    expect(max(3, 2)).toBe(3);
+  });
+
+  it("handles negative numbers", () => {
+    expect(max(-4, 1)).toBe(1);
+    expect(max(-4, -1)).toBe(-1);
+  });
+
+  it("handles equal numbers", () => {
+    expect(max(7, 7)).toBe(7);
+  });
+
+  it("handles decimals", () => {
+    expect(max(0.5, 0.25)).toBe(0.5);
+  });
+});
+
 describe("roundTo", () => {
   it("rounds to the given number of decimal places", () => {
     expect(roundTo(3.14159, 2)).toBe(3.14);
@@ -139,6 +159,28 @@ describe("isEven", () => {
     expect(isEven(2.5)).toBe(false);
     expect(isEven(NaN)).toBe(false);
     expect(isEven(Infinity)).toBe(false);
+  });
+});
+
+describe("isOdd", () => {
+  it("returns true for odd integers", () => {
+    expect(isOdd(1)).toBe(true);
+    expect(isOdd(7)).toBe(true);
+    expect(isOdd(-3)).toBe(true);
+  });
+
+  it("returns false for even integers", () => {
+    expect(isOdd(0)).toBe(false);
+    expect(isOdd(-0)).toBe(false);
+    expect(isOdd(2)).toBe(false);
+    expect(isOdd(-4)).toBe(false);
+  });
+
+  it("returns false for non-integers, NaN and Infinity", () => {
+    expect(isOdd(1.5)).toBe(false);
+    expect(isOdd(NaN)).toBe(false);
+    expect(isOdd(Infinity)).toBe(false);
+    expect(isOdd(-Infinity)).toBe(false);
   });
 });
 
